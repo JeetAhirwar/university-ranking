@@ -110,7 +110,8 @@ router.get('/categories/top', async (req, res) => {
           city: { $first: '$city' },
           score: { $first: '$score' },
           source: { $first: '$source' },
-          year: { $first: '$year' }
+          year: { $first: '$year' },
+          website: { $first: '$website' }
         }
       },
       {
@@ -123,7 +124,8 @@ router.get('/categories/top', async (req, res) => {
           city: 1,
           score: 1,
           source: 1,
-          year: 1
+          year: 1,
+          website: 1
         }
       }
     ]);

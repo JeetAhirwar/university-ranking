@@ -3,6 +3,7 @@ import axios from 'axios';
 import RankingsTable from './components/RankingsTable';
 import AdminUpload from './components/AdminUpload';
 
+// const API = process.env.REACT_APP_API_URL || 'http://localhost:5000/api/rankings';
 const API = process.env.REACT_APP_API_URL || 'https://backend-taupe-ten-61.vercel.app/api/rankings';
 
 function App() {
@@ -114,7 +115,20 @@ function App() {
                   {card.rank != null ? (
                     <>
                       <div className="category-card-rank">#{card.rank}</div>
-                      <div className="category-card-university">{card.university}</div>
+                      <div className="category-card-university">
+                        {card.website ? (
+                          <a
+                            href={card.website}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            className="university-link"
+                          >
+                            {card.university}
+                          </a>
+                        ) : (
+                          card.university
+                        )}
+                      </div>
                       <div className="category-card-details">
                         {card.country && <span>{card.country}</span>}
                         {card.score != null && <span> — Score: {card.score}</span>}
