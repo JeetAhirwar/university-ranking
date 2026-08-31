@@ -3,7 +3,7 @@ import axios from 'axios';
 import RankingsTable from './components/RankingsTable';
 import AdminUpload from './components/AdminUpload';
 
-const API = process.env.REACT_APP_API_URL || 'http://localhost:5000/api/rankings';
+const API = process.env.REACT_APP_API_URL || 'https://backend-taupe-ten-61.vercel.app/api/rankings';
 
 function App() {
   const [activeTab, setActiveTab] = useState('rankings');
@@ -72,7 +72,7 @@ function App() {
     if (activeTab === 'rankings') {
       fetchRankings();
     }
-  }, [activeTab, source, year, categoryFilter, countryFilter]);
+  }, [activeTab, source, year, categoryFilter, countryFilter, search]);
 
   // Unique sources and years for filters
   const uniqueSources = [...new Set(sourcesList.map(s => s._id.source))];
